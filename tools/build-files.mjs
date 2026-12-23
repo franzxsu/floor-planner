@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url)).replaceAll('\\', '/'), skip = /^(docs|tests|tools|\.git)\/|^(files\.json|sw\.js|\..*)$|\.(md|txt)$/;
+const root = fileURLToPath(new URL('../', import.meta.url)).replaceAll('\\', '/'), skip = /^(api|docs|tests|tools|\.git)\/|^(files\.json|sw\.js|\..*)$|\.(md|txt)$/;
 const names = readdirSync(root, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
   .map((f) => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').replace(/\/+/g, '/').slice(root.length)).filter((f) => !skip.test(f)).sort();
 const print = (data) => createHash('sha256').update(data).digest('hex').slice(0, 16);
